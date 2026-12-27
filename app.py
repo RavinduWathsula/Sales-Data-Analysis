@@ -464,6 +464,53 @@ def inject_custom_css() -> None:
                 flex-shrink: 0;
             }}
 
+            /* Creative Spotlight Mini Cards used across all sub-pages */
+            .spotlight-card {{
+                background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
+                border: 1px solid {BORDER_COLOR};
+                border-left: 4px solid {PURPLE_ACCENT};
+                border-radius: 14px;
+                padding: 1rem 1.2rem;
+                box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+                margin-bottom: 1rem;
+                height: 100%;
+            }}
+
+            .spotlight-navy {{
+                border-left-color: {NAVY_DARK};
+            }}
+
+            .spotlight-emerald {{
+                border-left-color: #059669;
+            }}
+
+            .spotlight-amber {{
+                border-left-color: #D97706;
+            }}
+
+            .spotlight-eyebrow {{
+                font-size: 0.72rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.07em;
+                color: {TEXT_MUTED};
+                margin-bottom: 0.35rem;
+            }}
+
+            .spotlight-value {{
+                font-size: 1.28rem;
+                font-weight: 800;
+                color: {NAVY_DARK};
+                line-height: 1.25;
+                margin-bottom: 0.25rem;
+                word-break: break-word;
+            }}
+
+            .spotlight-sub {{
+                font-size: 0.8rem;
+                color: {TEXT_MUTED};
+            }}
+
             .empty-state-box {{
                 border: 1.5px dashed #CBD5E1;
                 border-radius: 12px;
@@ -1458,6 +1505,212 @@ def build_structured_business_insights(
     return structured
 
 
+def _render_spotlight_strip(cards: List[Tuple[str, str, str, str]]) -> None:
+    """Render a responsive row of creative spotlight mini cards.
+
+    Each tuple is ``(eyebrow, value, subtitle, variant_class)``.
+    """
+    if not cards:
+        return
+    cols = st.columns(len(cards), gap="medium")
+    for col, (eyebrow, value, subtitle, variant) in zip(cols, cards):
+        with col:
+            st.markdown(
+                f"""
+                <div class="spotlight-card {variant}">
+                    <div class="spotlight-eyebrow">{eyebrow}</div>
+                    <div class="spotlight-value">{value}</div>
+                    <div class="spotlight-sub">{subtitle}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+
+def render_annual_sales_chart(
+    monthly_df: pd.DataFrame,
+    chart_engine: str,
+    height: int = 360,
+) -> None:
+    """Render an Annual Revenue Comparison bar chart from monthly sales data."""
+    if monthly_df.empty or not {"year", "revenue"}.issubset(monthly_df.columns):
+        _empty_notice("Annual comparison unavailable", "Requires valid `order_date` and `sales` columns.")
+        return
+
+    annual_df = (
+        monthly_df.groupby("year", as_index=False)["revenue"]
+        .sum()
+        .sort_values("year")
+    )
+    annual_df["year_str"] = annual_df["year"].astype(str)
+
+    if chart_engine == "Interactive (Plotly)":
+        fig = px.bar(
+            annual_df,
+            x="year_str",
+            y="revenue",
+            color="year_str",
+            color_discrete_sequence=CHART_PALETTE,
+            text_auto=",.0f",
+            labels={"year_str": "Year", "revenue": "Annual Revenue"},
+        )
+        fig.update_traces(
+            textposition="outside",
+            hovertemplate="<b>Year %{x}</b><br>Revenue: $%{y:,.2f}<extra></extra>",
+        )
+        fig.update_layout(showlegend=False)
+        fig.update_yaxes(tickformat=",.0f")
+        st.plotly_chart(
+            _apply_plotly_theme(fig, "Annual Sales Revenue Comparison", height=height),
+            use_container_width=True,
+        )
+    else:
+        fig, ax = plt.subplots(figsize=(6.5, 4.2))
+        try:
+            colors = [CHART_PALETTE[i % len(CHART_PALETTE)] for i in range(len(annual_df))]
+            bars = ax.bar(annual_df["year_str"], annual_df["revenue"], color=colors, width=0.52)
+            for bar, val in zip(bars, annual_df["revenue"]):
+                ax.annotate(
+                    f"{val:,.0f}",
+                    xy=(bar.get_x() + bar.get_width() / 2, val),
+                    xytext=(0, 5),
+                    textcoords="offset points",
+                    ha="center",
+                    fontsize=9,
+                )
+            ax.yaxis.set_major_formatter(FuncFormatter(_thousands_fmt))
+            ax.set_title("Annual Sales Revenue Comparison", fontsize=12, fontweight="bold", color=NAVY_DARK, pad=10)
+            ax.set_xlabel("Year", fontsize=10)
+            ax.set_ylabel("Annual Revenue", fontsize=10)
+            _style_mpl_axes(ax, grid_axis="y")
+            fig.tight_layout()
+            st.pyplot(fig, use_container_width=True)
+        finally:
+            plt.close(fig)
+
+
+def render_city_share_chart(
+    city_df: pd.DataFrame,
+    chart_engine: str,
+    height: int = 430,
+) -> None:
+    """Render a creative Treemap (Plotly) or Donut (Matplotlib) of top 10 cities."""
+    if city_df.empty or not {"city", "revenue"}.issubset(city_df.columns):
+        _empty_notice("City share unavailable", "Requires `city` and `sales` columns.")
+        return
+
+    pos_df = city_df.head(10)
+    pos_df = pos_df[pos_df["revenue"] > 0]
+    if pos_df.empty:
+        _empty_notice("No positive city revenue", "Requires positive revenue values.")
+        return
+
+    if chart_engine == "Interactive (Plotly)":
+        fig = px.treemap(
+            pos_df,
+            path=["city"],
+            values="revenue",
+            color="revenue",
+            color_continuous_scale=[[0.0, "#DDD6FE"], [0.5, PURPLE_ACCENT], [1.0, NAVY_DARK]],
+        )
+        fig.update_traces(
+            texttemplate="<b>%{label}</b><br>$%{value:,.0f}",
+            hovertemplate="<b>%{label}</b><br>Revenue: $%{value:,.2f}<extra></extra>",
+        )
+        fig.update_layout(coloraxis_showscale=False)
+        st.plotly_chart(
+            _apply_plotly_theme(fig, "Top 10 Cities Revenue Share", height=height),
+            use_container_width=True,
+        )
+    else:
+        fig, ax = plt.subplots(figsize=(6.8, 4.6))
+        try:
+            colors = [CHART_PALETTE[i % len(CHART_PALETTE)] for i in range(len(pos_df))]
+            wedges, _ = ax.pie(
+                pos_df["revenue"],
+                colors=colors,
+                startangle=140,
+                wedgeprops={"width": 0.45, "edgecolor": "white", "linewidth": 1.5},
+            )
+            ax.legend(
+                wedges,
+                [f"{c} (${v:,.0f})" for c, v in zip(pos_df["city"], pos_df["revenue"])],
+                loc="center left",
+                bbox_to_anchor=(1.0, 0.5),
+                fontsize=8,
+                frameon=False,
+            )
+            ax.set_title("Top 10 Cities Revenue Share", fontsize=12, fontweight="bold", color=NAVY_DARK, pad=10)
+            ax.axis("equal")
+            fig.tight_layout()
+            st.pyplot(fig, use_container_width=True)
+        finally:
+            plt.close(fig)
+
+
+def render_region_share_donut(
+    region_df: pd.DataFrame,
+    chart_engine: str,
+    height: int = 390,
+) -> None:
+    """Render a clean Regional Market Share Donut chart (Plotly & Matplotlib)."""
+    if region_df.empty or not {"region", "revenue"}.issubset(region_df.columns):
+        _empty_notice("Regional share unavailable", "Requires `region` and `sales` columns.")
+        return
+
+    pos_df = region_df[region_df["revenue"] > 0]
+    if pos_df.empty:
+        _empty_notice("No positive regional revenue", "Requires positive revenue values.")
+        return
+
+    if chart_engine == "Interactive (Plotly)":
+        fig = px.pie(
+            pos_df,
+            names="region",
+            values="revenue",
+            hole=0.52,
+            color_discrete_sequence=CHART_PALETTE,
+        )
+        fig.update_traces(
+            textinfo="percent+label",
+            hovertemplate="<b>%{label}</b><br>Revenue: $%{value:,.2f} (%{percent})<extra></extra>",
+        )
+        st.plotly_chart(
+            _apply_plotly_theme(fig, "Regional Market Share", height=height),
+            use_container_width=True,
+        )
+    else:
+        fig, ax = plt.subplots(figsize=(6.8, 4.4))
+        try:
+            colors = [CHART_PALETTE[i % len(CHART_PALETTE)] for i in range(len(pos_df))]
+            wedges, _, autotexts = ax.pie(
+                pos_df["revenue"],
+                colors=colors,
+                autopct="%1.1f%%",
+                startangle=140,
+                pctdistance=0.76,
+                wedgeprops={"width": 0.48, "edgecolor": "white", "linewidth": 1.6},
+            )
+            for t in autotexts:
+                t.set_color("white")
+                t.set_fontsize(9)
+                t.set_fontweight("bold")
+            ax.legend(
+                wedges,
+                [f"{r} (${v:,.0f})" for r, v in zip(pos_df["region"], pos_df["revenue"])],
+                loc="center left",
+                bbox_to_anchor=(1.0, 0.5),
+                fontsize=8.5,
+                frameon=False,
+            )
+            ax.set_title("Regional Market Share", fontsize=12, fontweight="bold", color=NAVY_DARK, pad=10)
+            ax.axis("equal")
+            fig.tight_layout()
+            st.pyplot(fig, use_container_width=True)
+        finally:
+            plt.close(fig)
+
+
 def build_downloadable_report_text(
     results: Dict[str, Any],
     cleaning_summary: Dict[str, Any],
@@ -1558,27 +1811,55 @@ def render_page_content(
                     _empty_notice("No insights available", "Adjust your filters to include matching records.")
 
     elif selected_page == "Monthly Sales":
+        mdf = monthly_info.get("monthly_sales", pd.DataFrame())
         highest = monthly_info.get("highest_revenue_month")
         lowest = monthly_info.get("lowest_revenue_month")
-        if highest or lowest:
-            c1, c2 = st.columns(2, gap="medium")
-            with c1:
-                if highest:
-                    st.info(f"**Peak Revenue Month:** `{highest['year_month']}` — **{highest['revenue']:,.2f}**")
-            with c2:
-                if lowest:
-                    st.info(f"**Lowest Revenue Month:** `{lowest['year_month']}` — **{lowest['revenue']:,.2f}**")
+
+        spotlight_cards: List[Tuple[str, str, str, str]] = []
+        if highest:
+            spotlight_cards.append(
+                (
+                    "🔥 Peak Revenue Month",
+                    str(highest["year_month"]),
+                    f"${float(highest['revenue']):,.2f} in monthly sales",
+                    "spotlight-emerald",
+                )
+            )
+        if lowest:
+            spotlight_cards.append(
+                (
+                    "📉 Lowest Revenue Month",
+                    str(lowest["year_month"]),
+                    f"${float(lowest['revenue']):,.2f} in monthly sales",
+                    "spotlight-amber",
+                )
+            )
+        if not mdf.empty and "revenue" in mdf.columns:
+            spotlight_cards.append(
+                (
+                    "📊 Average Monthly Revenue",
+                    f"${float(mdf['revenue'].mean()):,.2f}",
+                    f"Across {len(mdf)} active month(s)",
+                    "spotlight-navy",
+                )
+            )
+        _render_spotlight_strip(spotlight_cards)
+
+        col_m1, col_m2 = st.columns([1.65, 1], gap="medium")
+        with col_m1:
+            with st.container(border=True):
+                _panel_header("Monthly Sales Trend", f"Chronological · {engine_badge}")
+                render_monthly_sales_chart(monthly_info, chart_engine, height=390)
+        with col_m2:
+            with st.container(border=True):
+                _panel_header("Annual Revenue Growth", f"Yearly · {engine_badge}")
+                render_annual_sales_chart(mdf, chart_engine, height=390)
 
         with st.container(border=True):
-            _panel_header("Monthly Sales Trend", f"Chronological · {engine_badge}")
-            render_monthly_sales_chart(monthly_info, chart_engine, height=410)
-
-        with st.container(border=True):
-            _panel_header("Monthly Breakdown Table", "Summary Table")
-            mdf = monthly_info.get("monthly_sales", pd.DataFrame())
+            _panel_header("Monthly Breakdown Table", f"{len(mdf)} Months")
             if not mdf.empty:
                 st.dataframe(
-                    mdf.style.format({"revenue": "{:,.2f}"}),
+                    mdf.style.format({"revenue": "${:,.2f}"}),
                     use_container_width=True,
                     hide_index=True,
                 )
@@ -1586,41 +1867,76 @@ def render_page_content(
                 _empty_notice("No monthly records", "Requires valid `order_date` and `sales` data.")
 
     elif selected_page == "Product Analysis":
+        rev_df = top_products.get("top_by_revenue", pd.DataFrame())
+        qty_df = top_products.get("top_by_quantity", pd.DataFrame())
+
+        prod_cards: List[Tuple[str, str, str, str]] = []
+        if not rev_df.empty and {"product_name", "revenue"}.issubset(rev_df.columns):
+            top_r = rev_df.iloc[0]
+            prod_cards.append(
+                (
+                    "🏆 Top Revenue Product",
+                    _shorten(top_r["product_name"], 30),
+                    f"${float(top_r['revenue']):,.2f} total sales",
+                    "spotlight-navy",
+                )
+            )
+        if not qty_df.empty and {"product_name", "quantity_sold"}.issubset(qty_df.columns):
+            top_q = qty_df.iloc[0]
+            prod_cards.append(
+                (
+                    "📦 Highest Volume Product",
+                    _shorten(top_q["product_name"], 30),
+                    f"{float(top_q['quantity_sold']):,.0f} units sold",
+                    "",
+                )
+            )
+        if "product_name" in filtered_df.columns:
+            unique_prods = int(filtered_df["product_name"].nunique(dropna=True))
+            prod_cards.append(
+                (
+                    "🧩 Active Product Catalog",
+                    f"{unique_prods:,} Products",
+                    "Unique products in filtered view",
+                    "spotlight-emerald",
+                )
+            )
+        _render_spotlight_strip(prod_cards)
+
         col_p1, col_p2 = st.columns(2, gap="medium")
         with col_p1:
             with st.container(border=True):
                 _panel_header("Top 10 Products by Revenue", f"Revenue · {engine_badge}")
                 render_top_products_chart(
-                    top_products.get("top_by_revenue", pd.DataFrame()),
+                    rev_df,
                     metric_col="revenue",
                     metric_label="Sales Revenue",
                     title="Top 10 Products by Revenue",
                     color=NAVY_DARK,
                     chart_engine=chart_engine,
-                    height=420,
+                    height=410,
                 )
         with col_p2:
             with st.container(border=True):
                 _panel_header("Top 10 Products by Quantity Sold", f"Volume · {engine_badge}")
                 render_top_products_chart(
-                    top_products.get("top_by_quantity", pd.DataFrame()),
+                    qty_df,
                     metric_col="quantity_sold",
                     metric_label="Quantity Sold",
                     title="Top 10 Products by Quantity Sold",
                     color=PURPLE_ACCENT,
                     chart_engine=chart_engine,
-                    height=420,
+                    height=410,
                 )
 
         with st.container(border=True):
             _panel_header("Profit vs. Sales Distribution", f"Order-Level · {engine_badge}")
-            render_profit_vs_sales_chart(filtered_df, chart_engine, height=390)
+            render_profit_vs_sales_chart(filtered_df, chart_engine, height=380)
 
         with st.container(border=True):
-            _panel_header("Top Products Detailed Table", "By Revenue")
-            rev_df = top_products.get("top_by_revenue", pd.DataFrame())
+            _panel_header("Top Products Detailed Table", "Top 10 by Revenue")
             if not rev_df.empty:
-                fmt_map = {c: "{:,.2f}" for c in ("revenue",) if c in rev_df.columns}
+                fmt_map = {c: "${:,.2f}" for c in ("revenue",) if c in rev_df.columns}
                 if "quantity_sold" in rev_df.columns:
                     fmt_map["quantity_sold"] = "{:,.0f}"
                 st.dataframe(rev_df.style.format(fmt_map), use_container_width=True, hide_index=True)
@@ -1628,15 +1944,56 @@ def render_page_content(
                 _empty_notice("No product table available", "Requires `product_name` and `sales` columns.")
 
     elif selected_page == "City Analysis":
-        with st.container(border=True):
-            _panel_header("Sales by City", f"Top 10 · {engine_badge}")
-            render_city_sales_chart(city_df, chart_engine, height=430)
+        city_cards: List[Tuple[str, str, str, str]] = []
+        if not city_df.empty and {"city", "revenue"}.issubset(city_df.columns):
+            top_c = city_df.iloc[0]
+            city_cards.append(
+                (
+                    "🏙️ Top Revenue City",
+                    str(top_c["city"]),
+                    f"${float(top_c['revenue']):,.2f} generated",
+                    "spotlight-navy",
+                )
+            )
+            total_rev = results["key_metrics"].get("total_revenue")
+            top10_sum = float(city_df["revenue"].sum())
+            if total_rev and total_rev > 0:
+                share_pct = (top10_sum / float(total_rev)) * 100
+                city_cards.append(
+                    (
+                        "🎯 Top 10 Cities Share",
+                        f"{share_pct:.1f}%",
+                        f"${top10_sum:,.2f} of total sales",
+                        "",
+                    )
+                )
+        if "city" in filtered_df.columns:
+            unique_cities = int(filtered_df["city"].nunique(dropna=True))
+            city_cards.append(
+                (
+                    "🌍 Geographic Reach",
+                    f"{unique_cities:,} Cities",
+                    "Distinct cities in active filters",
+                    "spotlight-emerald",
+                )
+            )
+        _render_spotlight_strip(city_cards)
+
+        col_c1, col_c2 = st.columns([1.25, 1], gap="medium")
+        with col_c1:
+            with st.container(border=True):
+                _panel_header("Sales by City", f"Top 10 · {engine_badge}")
+                render_city_sales_chart(city_df, chart_engine, height=430)
+        with col_c2:
+            with st.container(border=True):
+                _panel_header("Top 10 Cities Share", f"Visual Mix · {engine_badge}")
+                render_city_share_chart(city_df, chart_engine, height=430)
 
         with st.container(border=True):
-            _panel_header("City Revenue Table", "Top 10")
+            _panel_header("City Revenue Table", "Top 10 Ranking")
             if not city_df.empty:
                 st.dataframe(
-                    city_df.style.format({"revenue": "{:,.2f}"}),
+                    city_df.style.format({"revenue": "${:,.2f}"}),
                     use_container_width=True,
                     hide_index=True,
                 )
@@ -1644,19 +2001,60 @@ def render_page_content(
                 _empty_notice("No city records", "Requires `city` and `sales` columns.")
 
     elif selected_page == "Category & Region":
+        seg_cards: List[Tuple[str, str, str, str]] = []
+        if not category_df.empty and {"category", "revenue"}.issubset(category_df.columns):
+            lead_cat = category_df.iloc[0]
+            seg_cards.append(
+                (
+                    "🏷️ Leading Category",
+                    str(lead_cat["category"]),
+                    f"${float(lead_cat['revenue']):,.2f} revenue",
+                    "spotlight-navy",
+                )
+            )
+        if not region_df.empty and {"region", "revenue"}.issubset(region_df.columns):
+            lead_reg = region_df.iloc[0]
+            seg_cards.append(
+                (
+                    "🗺️ Leading Region",
+                    str(lead_reg["region"]),
+                    f"${float(lead_reg['revenue']):,.2f} revenue",
+                    "",
+                )
+            )
+        if not region_df.empty and {"region", "profit_margin_pct"}.issubset(region_df.columns):
+            valid_margin = region_df.dropna(subset=["profit_margin_pct"])
+            if not valid_margin.empty:
+                best_m = valid_margin.sort_values("profit_margin_pct", ascending=False).iloc[0]
+                seg_cards.append(
+                    (
+                        "💎 Highest Margin Region",
+                        str(best_m["region"]),
+                        f"{float(best_m['profit_margin_pct']):.2f}% profit margin",
+                        "spotlight-emerald",
+                    )
+                )
+        _render_spotlight_strip(seg_cards)
+
         col_cr1, col_cr2 = st.columns(2, gap="medium")
         with col_cr1:
             with st.container(border=True):
                 _panel_header("Category Performance", f"Bar Chart · {engine_badge}")
-                render_category_chart(category_df, chart_engine, height=380)
+                render_category_chart(category_df, chart_engine, height=370)
         with col_cr2:
             with st.container(border=True):
                 _panel_header("Regional Sales Comparison", f"Sales & Profit · {engine_badge}")
-                render_regional_comparison_chart(region_df, chart_engine, height=380)
+                render_regional_comparison_chart(region_df, chart_engine, height=370)
 
-        with st.container(border=True):
-            _panel_header("Profit vs. Sales by Segment", f"Scatter · {engine_badge}")
-            render_profit_vs_sales_chart(filtered_df, chart_engine, height=390)
+        col_cr3, col_cr4 = st.columns([1, 1.35], gap="medium")
+        with col_cr3:
+            with st.container(border=True):
+                _panel_header("Regional Market Share", f"Donut · {engine_badge}")
+                render_region_share_donut(region_df, chart_engine, height=380)
+        with col_cr4:
+            with st.container(border=True):
+                _panel_header("Profit vs. Sales by Segment", f"Scatter · {engine_badge}")
+                render_profit_vs_sales_chart(filtered_df, chart_engine, height=380)
 
         col_t1, col_t2 = st.columns(2, gap="medium")
         with col_t1:
@@ -1665,7 +2063,7 @@ def render_page_content(
                 if not category_df.empty:
                     fmt_map = {}
                     if "revenue" in category_df.columns:
-                        fmt_map["revenue"] = "{:,.2f}"
+                        fmt_map["revenue"] = "${:,.2f}"
                     if "quantity_sold" in category_df.columns:
                         fmt_map["quantity_sold"] = "{:,.0f}"
                     st.dataframe(category_df.style.format(fmt_map), use_container_width=True, hide_index=True)
@@ -1677,9 +2075,9 @@ def render_page_content(
                 if not region_df.empty:
                     fmt_map = {}
                     if "revenue" in region_df.columns:
-                        fmt_map["revenue"] = "{:,.2f}"
+                        fmt_map["revenue"] = "${:,.2f}"
                     if "profit" in region_df.columns:
-                        fmt_map["profit"] = "{:,.2f}"
+                        fmt_map["profit"] = "${:,.2f}"
                     if "profit_margin_pct" in region_df.columns:
                         fmt_map["profit_margin_pct"] = "{:.2f}%"
                     st.dataframe(region_df.style.format(fmt_map), use_container_width=True, hide_index=True)
@@ -1687,13 +2085,33 @@ def render_page_content(
                     _empty_notice("No regional table", "Requires `region` and `sales` columns.")
 
     elif selected_page == "Data Explorer":
-        with st.container(border=True):
-            _panel_header("Data Cleaning Summary", "Pipeline Audit")
-            c1, c2, c3, c4 = st.columns(4)
-            c1.metric("Raw Rows", f"{cleaning_summary.get('initial_shape', (0, 0))[0]:,}")
-            c2.metric("Cleaned Rows", f"{cleaning_summary.get('final_shape', (0, 0))[0]:,}")
-            c3.metric("Duplicates Removed", f"{cleaning_summary.get('duplicates_removed', 0):,}")
-            c4.metric("Filtered Rows", f"{len(filtered_df):,}")
+        audit_cards = [
+            (
+                "📥 Raw Records",
+                f"{cleaning_summary.get('initial_shape', (0, 0))[0]:,}",
+                f"{cleaning_summary.get('initial_shape', (0, 0))[1]} original columns",
+                "spotlight-navy",
+            ),
+            (
+                "✨ Cleaned Records",
+                f"{cleaning_summary.get('final_shape', (0, 0))[0]:,}",
+                "Validated & standardized",
+                "spotlight-emerald",
+            ),
+            (
+                "🧹 Duplicates Removed",
+                f"{cleaning_summary.get('duplicates_removed', 0):,}",
+                "Exact duplicate rows dropped",
+                "spotlight-amber",
+            ),
+            (
+                "🔎 Active View",
+                f"{len(filtered_df):,}",
+                "Matching current filters",
+                "",
+            ),
+        ]
+        _render_spotlight_strip(audit_cards)
 
         with st.container(border=True):
             _panel_header("Search & Filter Cleaned Dataset", "Interactive Explorer")
