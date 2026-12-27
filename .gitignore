@@ -1,4 +1,4 @@
-# Python
+# Python bytecode and cache
 __pycache__/
 *.py[cod]
 *$py.class
@@ -8,11 +8,18 @@ __pycache__/
 venv/
 env/
 
-# IDE / OS
-.vscode/
+# IDE and editor directories
 .idea/
+.vscode/
+
+# Temporary, backup, and OS files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+*.log
 .DS_Store
 Thumbs.db
-
-# Jupyter
 .ipynb_checkpoints/
