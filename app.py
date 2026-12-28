@@ -91,160 +91,109 @@ def inject_custom_css() -> None:
                 max-width: 1400px;
             }}
 
+            /* Clean Midnight-Navy Minimal Sidebar (Reference Style) */
             section[data-testid="stSidebar"] {{
-                background: linear-gradient(180deg, #09192F 0%, {NAVY_DARK} 55%, #162144 100%);
-                border-right: 1px solid rgba(255, 255, 255, 0.08);
+                background-color: #0F172A;
+                border-right: 1px solid rgba(255, 255, 255, 0.06);
             }}
 
             section[data-testid="stSidebar"] > div:first-child {{
-                padding-top: 1.25rem;
-                padding-left: 1rem;
-                padding-right: 1rem;
+                padding-top: 1.4rem;
+                padding-left: 1.1rem;
+                padding-right: 1.1rem;
+                display: flex;
+                flex-direction: column;
+                height: 100%;
             }}
 
             section[data-testid="stSidebar"] * {{
-                color: #F8FAFC;
+                color: #E2E8F0;
             }}
 
-            /* Brand card in sidebar */
+            /* Minimal Borderless Brand Header */
             .sidebar-brand {{
-                background: linear-gradient(135deg, rgba(109, 40, 217, 0.24) 0%, rgba(255, 255, 255, 0.05) 100%);
-                border: 1px solid rgba(167, 139, 250, 0.25);
-                border-radius: 14px;
-                padding: 0.95rem 1rem;
-                margin-bottom: 1.15rem;
-                display: flex;
-                align-items: center;
-                gap: 0.8rem;
-                box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+                padding: 0.2rem 0.35rem 1.65rem 0.35rem;
             }}
 
-            .sidebar-logo-badge {{
-                width: 40px;
-                height: 40px;
-                border-radius: 11px;
-                background: linear-gradient(135deg, {PURPLE_ACCENT} 0%, #9333EA 100%);
+            .sidebar-brand-row {{
                 display: flex;
                 align-items: center;
-                justify-content: center;
-                flex-shrink: 0;
-                box-shadow: 0 4px 12px rgba(109, 40, 217, 0.45);
+                gap: 0.7rem;
             }}
 
             .sidebar-brand-title {{
-                font-size: 1.08rem;
+                font-size: 1.48rem;
                 font-weight: 700;
                 color: #FFFFFF;
-                line-height: 1.2;
+                line-height: 1.15;
+                letter-spacing: -0.02em;
                 margin: 0;
-                letter-spacing: -0.01em;
             }}
 
             .sidebar-brand-sub {{
-                font-size: 0.72rem;
-                color: #C4B5FD;
-                margin: 0.2rem 0 0 0;
-                font-weight: 500;
-                letter-spacing: 0.02em;
+                font-size: 0.84rem;
+                color: #94A3B8;
+                margin: 0.45rem 0 0 0;
+                font-weight: 400;
             }}
 
-            .sidebar-section-label {{
-                font-size: 0.68rem;
-                font-weight: 700;
-                text-transform: uppercase;
-                letter-spacing: 0.12em;
-                color: #94A3B8 !important;
-                margin: 0.85rem 0 0.45rem 0.25rem;
-            }}
-
-            /* Modern pill navigation buttons in sidebar */
-            section[data-testid="stSidebar"] .stButton > button {{
-                width: 100%;
-                border-radius: 11px;
-                padding: 0.58rem 0.85rem;
-                font-size: 0.9rem;
-                font-weight: 500;
-                text-align: left;
-                justify-content: flex-start;
-                transition: all 0.18s ease;
+            /* Clean Borderless Left-Aligned Nav Buttons */
+            section[data-testid="stSidebar"] .stButton {{
                 margin-bottom: 0.15rem;
             }}
 
+            section[data-testid="stSidebar"] .stButton > button {{
+                width: 100%;
+                display: flex !important;
+                justify-content: flex-start !important;
+                align-items: center !important;
+                gap: 0.65rem !important;
+                text-align: left !important;
+                border-radius: 10px;
+                padding: 0.68rem 0.9rem;
+                font-size: 0.94rem;
+                font-weight: 500;
+                border: none !important;
+                box-shadow: none !important;
+                transition: background-color 0.15s ease, color 0.15s ease;
+            }}
+
+            section[data-testid="stSidebar"] .stButton > button > div,
+            section[data-testid="stSidebar"] .stButton > button p {{
+                text-align: left !important;
+                margin: 0 !important;
+            }}
+
             section[data-testid="stSidebar"] .stButton > button[kind="secondary"] {{
-                background: rgba(255, 255, 255, 0.03);
-                border: 1px solid rgba(255, 255, 255, 0.06);
-                color: #CBD5E1;
+                background-color: transparent !important;
+                color: #CBD5E1 !important;
             }}
 
             section[data-testid="stSidebar"] .stButton > button[kind="secondary"]:hover {{
-                background: rgba(124, 58, 237, 0.22);
-                border-color: rgba(167, 139, 250, 0.35);
-                color: #FFFFFF;
-                transform: translateX(2px);
+                background-color: rgba(255, 255, 255, 0.05) !important;
+                color: #FFFFFF !important;
             }}
 
             section[data-testid="stSidebar"] .stButton > button[kind="primary"] {{
-                background: linear-gradient(90deg, {PURPLE_ACCENT} 0%, {PURPLE_MID} 100%);
-                border: 1px solid rgba(196, 181, 253, 0.4);
-                color: #FFFFFF;
-                font-weight: 600;
-                box-shadow: 0 4px 14px rgba(109, 40, 217, 0.42);
+                background-color: #1E293B !important;
+                color: #FFFFFF !important;
+                font-weight: 600 !important;
             }}
 
             section[data-testid="stSidebar"] .stButton > button[kind="primary"]:hover {{
-                background: linear-gradient(90deg, #5B21B6 0%, {PURPLE_ACCENT} 100%);
+                background-color: #263449 !important;
             }}
 
-            /* Glassmorphic dataset status card */
-            .sidebar-status-card {{
-                background: rgba(255, 255, 255, 0.05);
-                border: 1px solid rgba(255, 255, 255, 0.11);
-                border-radius: 12px;
-                padding: 0.85rem 0.95rem;
-                margin-top: 0.35rem;
+            /* Bottom Toggle & Subtle Dataset Meta */
+            .sidebar-spacer {{
+                height: 7rem;
             }}
 
-            .sidebar-status-row {{
-                display: flex;
-                align-items: center;
-                gap: 0.45rem;
-                font-size: 0.78rem;
-                font-weight: 700;
-                letter-spacing: 0.05em;
-                text-transform: uppercase;
-                margin-bottom: 0.35rem;
-            }}
-
-            .sidebar-status-file {{
-                font-size: 0.84rem;
-                font-weight: 600;
-                color: #F1F5F9;
-                word-break: break-word;
-                margin-bottom: 0.25rem;
-            }}
-
-            .sidebar-status-meta {{
-                font-size: 0.76rem;
-                color: #94A3B8;
-            }}
-
-            .sidebar-footer {{
-                margin-top: 1.1rem;
-                padding-top: 0.75rem;
-                border-top: 1px solid rgba(255, 255, 255, 0.08);
-                display: flex;
-                flex-wrap: wrap;
-                gap: 0.35rem;
-            }}
-
-            .tech-chip {{
-                font-size: 0.68rem;
-                font-weight: 600;
-                color: #CBD5E1;
-                background: rgba(255, 255, 255, 0.07);
-                border: 1px solid rgba(255, 255, 255, 0.1);
-                padding: 0.16rem 0.5rem;
-                border-radius: 999px;
+            .sidebar-bottom-meta {{
+                font-size: 0.75rem;
+                color: #64748B;
+                padding: 0.35rem 0.35rem 0 0.35rem;
+                line-height: 1.4;
             }}
 
             .dashboard-header {{
@@ -511,6 +460,133 @@ def inject_custom_css() -> None:
                 color: {TEXT_MUTED};
             }}
 
+            /* Executive Pulse Ribbon & Progress Bars */
+            .pulse-card {{
+                background: {CARD_BG};
+                border: 1px solid {BORDER_COLOR};
+                border-radius: 14px;
+                padding: 1rem 1.2rem;
+                box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+                margin-bottom: 1rem;
+                height: 100%;
+            }}
+
+            .pulse-top {{
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 0.45rem;
+            }}
+
+            .pulse-label {{
+                font-size: 0.74rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.07em;
+                color: {TEXT_MUTED};
+            }}
+
+            .pulse-badge {{
+                font-size: 0.72rem;
+                font-weight: 700;
+                padding: 0.16rem 0.55rem;
+                border-radius: 999px;
+                background: {PURPLE_LIGHT};
+                color: {PURPLE_ACCENT};
+            }}
+
+            .pulse-badge-green {{
+                background: #ECFDF5;
+                color: #047857;
+            }}
+
+            .pulse-main {{
+                font-size: 1.22rem;
+                font-weight: 800;
+                color: {NAVY_DARK};
+                margin-bottom: 0.45rem;
+            }}
+
+            .progress-track {{
+                width: 100%;
+                height: 7px;
+                background-color: #EEF2F6;
+                border-radius: 999px;
+                overflow: hidden;
+                margin-bottom: 0.4rem;
+            }}
+
+            .progress-fill {{
+                height: 100%;
+                border-radius: 999px;
+                background: linear-gradient(90deg, {NAVY_DARK} 0%, {PURPLE_ACCENT} 100%);
+            }}
+
+            .progress-fill-green {{
+                background: linear-gradient(90deg, #059669 0%, #34D399 100%);
+            }}
+
+            .pulse-sub {{
+                font-size: 0.78rem;
+                color: {TEXT_MUTED};
+            }}
+
+            /* Visual Ranked Leaderboard */
+            .leader-row {{
+                margin-bottom: 0.82rem;
+            }}
+
+            .leader-top {{
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 0.6rem;
+                margin-bottom: 0.3rem;
+            }}
+
+            .leader-left {{
+                display: flex;
+                align-items: center;
+                gap: 0.55rem;
+                min-width: 0;
+            }}
+
+            .leader-rank {{
+                width: 24px;
+                height: 24px;
+                border-radius: 7px;
+                background: {PURPLE_LIGHT};
+                color: {PURPLE_ACCENT};
+                font-size: 0.72rem;
+                font-weight: 800;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }}
+
+            .leader-rank-top {{
+                background: linear-gradient(135deg, {NAVY_DARK} 0%, {PURPLE_ACCENT} 100%);
+                color: #FFFFFF;
+            }}
+
+            .leader-name {{
+                font-size: 0.87rem;
+                font-weight: 600;
+                color: {TEXT_PRIMARY};
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }}
+
+            .leader-val {{
+                font-size: 0.86rem;
+                font-weight: 700;
+                color: {NAVY_DARK};
+                white-space: nowrap;
+                flex-shrink: 0;
+            }}
+
             .empty-state-box {{
                 border: 1.5px dashed #CBD5E1;
                 border-radius: 12px;
@@ -605,118 +681,77 @@ def get_pipeline_data() -> Dict[str, Any]:
 
 
 def render_sidebar(data_bundle: Dict[str, Any]) -> Tuple[str, str]:
-    """Render a modern, glassmorphic sidebar with pill navigation and chart switcher."""
+    """Render a clean midnight-navy sidebar with thin Material outline icons."""
     if "active_page" not in st.session_state:
         st.session_state["active_page"] = NAV_SECTIONS[0]
-    if "chart_engine" not in st.session_state:
-        st.session_state["chart_engine"] = "Interactive (Plotly)"
+    if "use_plotly" not in st.session_state:
+        st.session_state["use_plotly"] = True
 
     nav_items = [
-        ("🏠", "Dashboard Overview"),
-        ("📈", "Monthly Sales"),
-        ("📦", "Product Analysis"),
-        ("🏙️", "City Analysis"),
-        ("🗺️", "Category & Region"),
-        ("🔍", "Data Explorer"),
+        (":material/grid_view:", "Dashboard Overview"),
+        (":material/trending_up:", "Monthly Sales"),
+        (":material/inventory_2:", "Product Analysis"),
+        (":material/location_city:", "City Analysis"),
+        (":material/donut_large:", "Category & Region"),
+        (":material/table_chart:", "Data Explorer"),
     ]
 
     with st.sidebar:
-        # Custom SVG Brand Card
+        # Clean Minimal Brand Header (no box)
         st.markdown(
             """
             <div class="sidebar-brand">
-                <div class="sidebar-logo-badge">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <div class="sidebar-brand-row">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M3 3v18h18"/>
-                        <path d="M7 16l4-5 4 3 5-7"/>
+                        <path d="M7 15l4-4 3 3 6-7"/>
                     </svg>
+                    <span class="sidebar-brand-title">Sales Analytics</span>
                 </div>
-                <div>
-                    <div class="sidebar-brand-title">Sales Analytics</div>
-                    <div class="sidebar-brand-sub">Codomax · Week 2 AI &amp; ML</div>
-                </div>
+                <p class="sidebar-brand-sub">Business Performance Analyzer</p>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-        # Navigation Pills
-        st.markdown('<div class="sidebar-section-label">Navigation</div>', unsafe_allow_html=True)
-        for icon, section_name in nav_items:
+        # Borderless Left-Aligned Navigation Items with Thin Monochrome Icons
+        for icon_name, section_name in nav_items:
             is_active = st.session_state["active_page"] == section_name
             if st.button(
-                f"{icon}  {section_name}",
+                section_name,
                 key=f"nav_{section_name}",
+                icon=icon_name,
                 type="primary" if is_active else "secondary",
                 use_container_width=True,
             ):
                 st.session_state["active_page"] = section_name
                 st.rerun()
 
-        # Segmented Chart Engine Switcher
-        st.markdown('<div class="sidebar-section-label">Chart Engine</div>', unsafe_allow_html=True)
-        e_col1, e_col2 = st.columns(2, gap="small")
-        with e_col1:
-            is_plotly = st.session_state["chart_engine"] == "Interactive (Plotly)"
-            if st.button(
-                "⚡ Plotly",
-                key="engine_plotly",
-                type="primary" if is_plotly else "secondary",
-                use_container_width=True,
-            ):
-                st.session_state["chart_engine"] = "Interactive (Plotly)"
-                st.rerun()
-        with e_col2:
-            is_mpl = st.session_state["chart_engine"] == "Print-Ready (Matplotlib)"
-            if st.button(
-                "🖼️ Matplotlib",
-                key="engine_mpl",
-                type="primary" if is_mpl else "secondary",
-                use_container_width=True,
-            ):
-                st.session_state["chart_engine"] = "Print-Ready (Matplotlib)"
-                st.rerun()
+        # Spacer & Clean Bottom Toggle
+        st.markdown('<div class="sidebar-spacer"></div>', unsafe_allow_html=True)
 
-        # Glassmorphic Dataset Status Card
-        st.markdown('<div class="sidebar-section-label">Data Connection</div>', unsafe_allow_html=True)
+        use_plotly = st.toggle(
+            "Interactive Plotly",
+            value=st.session_state["use_plotly"],
+            key="plotly_toggle",
+        )
+        st.session_state["use_plotly"] = use_plotly
+        chart_engine = "Interactive (Plotly)" if use_plotly else "Print-Ready (Matplotlib)"
+
         status = data_bundle["status"]
         if status == "connected":
-            dot_color = "#34D399"
-            status_text = "Live Dataset"
-            file_label = data_bundle["source_desc"]
-            meta_label = f"{len(data_bundle['df']):,} cleaned records ready"
+            meta_text = f"{data_bundle['source_desc']} · {len(data_bundle['df']):,} rows"
         elif status == "missing":
-            dot_color = "#FBBF24"
-            status_text = "No Dataset"
-            file_label = "data/raw/ is empty"
-            meta_label = "Add a CSV file to begin"
+            meta_text = "No CSV detected in data/raw/"
         else:
-            dot_color = "#F87171"
-            status_text = "Load Error"
-            file_label = "Check dataset format"
-            meta_label = "See error details on screen"
+            meta_text = "Dataset load error"
 
         st.markdown(
-            f"""
-            <div class="sidebar-status-card">
-                <div class="sidebar-status-row" style="color: {dot_color};">
-                    <span class="status-dot" style="background-color: {dot_color};"></span>
-                    <span>{status_text}</span>
-                </div>
-                <div class="sidebar-status-file">{file_label}</div>
-                <div class="sidebar-status-meta">{meta_label}</div>
-            </div>
-            <div class="sidebar-footer">
-                <span class="tech-chip">Python</span>
-                <span class="tech-chip">Pandas</span>
-                <span class="tech-chip">Plotly</span>
-                <span class="tech-chip">Matplotlib</span>
-            </div>
-            """,
+            f'<div class="sidebar-bottom-meta">{meta_text}</div>',
             unsafe_allow_html=True,
         )
 
-    return st.session_state["active_page"], st.session_state["chart_engine"]
+    return st.session_state["active_page"], chart_engine
 
 
 def render_header(data_bundle: Dict[str, Any], filtered_rows: int) -> None:
@@ -1711,6 +1746,713 @@ def render_region_share_donut(
             plt.close(fig)
 
 
+def _render_executive_pulse(filtered_df: pd.DataFrame, results: Dict[str, Any]) -> None:
+    """Render a 3-card Executive Performance Pulse ribbon with live progress indicators."""
+    metrics = results.get("key_metrics", {})
+    monthly_info = results.get("monthly_sales", {})
+    category_df = results.get("category_sales", pd.DataFrame())
+    region_df = results.get("region_sales", pd.DataFrame())
+
+    total_rev = metrics.get("total_revenue") or 0.0
+    total_profit = metrics.get("total_profit")
+
+    # Pulse 1: Profitability Health
+    profitable_rate = 0.0
+    profitable_sub = "Profit column unavailable"
+    margin_badge = "N/A"
+    if total_profit is not None and total_rev > 0:
+        margin_badge = f"{(total_profit / total_rev) * 100:.1f}% Margin"
+    if "profit" in filtered_df.columns:
+        p_series = pd.to_numeric(filtered_df["profit"], errors="coerce").dropna()
+        if not p_series.empty:
+            profitable_rate = float((p_series > 0).mean() * 100)
+            profitable_sub = f"{int((p_series > 0).sum()):,} of {len(p_series):,} orders profitable"
+
+    # Pulse 2: Peak Momentum
+    mdf = monthly_info.get("monthly_sales", pd.DataFrame())
+    peak = monthly_info.get("highest_revenue_month")
+    peak_title = "N/A"
+    peak_badge = "No date data"
+    peak_sub = "Requires order_date & sales"
+    peak_bar_pct = 0.0
+    if isinstance(peak, dict) and not mdf.empty:
+        avg_m = float(mdf["revenue"].mean())
+        peak_val = float(peak["revenue"])
+        peak_title = f"{peak['year_month']} · ${peak_val:,.0f}"
+        if avg_m > 0:
+            lift = ((peak_val - avg_m) / avg_m) * 100
+            peak_badge = f"+{lift:.0f}% vs Avg"
+            peak_bar_pct = min(100.0, max(15.0, (avg_m / peak_val) * 100))
+        peak_sub = f"Monthly average: ${avg_m:,.0f} across {len(mdf)} months"
+
+    # Pulse 3: Market Leaders
+    leader_title = "N/A"
+    leader_badge = "Top Share"
+    leader_sub = "Requires category or region data"
+    leader_bar_pct = 0.0
+    if not category_df.empty and {"category", "revenue"}.issubset(category_df.columns):
+        top_cat = category_df.iloc[0]
+        cat_share = (float(top_cat["revenue"]) / total_rev * 100) if total_rev > 0 else 0.0
+        leader_title = f"{top_cat['category']}"
+        leader_badge = f"{cat_share:.1f}% Share"
+        leader_bar_pct = min(100.0, max(5.0, cat_share))
+        if not region_df.empty and {"region", "revenue"}.issubset(region_df.columns):
+            top_reg = region_df.iloc[0]
+            reg_share = (float(top_reg["revenue"]) / total_rev * 100) if total_rev > 0 else 0.0
+            leader_sub = f"Top Region: {top_reg['region']} ({reg_share:.1f}% of sales)"
+        else:
+            leader_sub = f"Category revenue: ${float(top_cat['revenue']):,.0f}"
+
+    c1, c2, c3 = st.columns(3, gap="medium")
+    with c1:
+        st.markdown(
+            f"""
+            <div class="pulse-card">
+                <div class="pulse-top">
+                    <span class="pulse-label">Profitability Health</span>
+                    <span class="pulse-badge pulse-badge-green">{margin_badge}</span>
+                </div>
+                <div class="pulse-main">{profitable_rate:.1f}% Profitable Orders</div>
+                <div class="progress-track"><div class="progress-fill progress-fill-green" style="width: {min(100.0, profitable_rate):.1f}%;"></div></div>
+                <div class="pulse-sub">{profitable_sub}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with c2:
+        st.markdown(
+            f"""
+            <div class="pulse-card">
+                <div class="pulse-top">
+                    <span class="pulse-label">Peak Sales Momentum</span>
+                    <span class="pulse-badge">{peak_badge}</span>
+                </div>
+                <div class="pulse-main">{peak_title}</div>
+                <div class="progress-track"><div class="progress-fill" style="width: {peak_bar_pct:.1f}%;"></div></div>
+                <div class="pulse-sub">{peak_sub}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with c3:
+        st.markdown(
+            f"""
+            <div class="pulse-card">
+                <div class="pulse-top">
+                    <span class="pulse-label">Market Leader</span>
+                    <span class="pulse-badge">{leader_badge}</span>
+                </div>
+                <div class="pulse-main">{leader_title}</div>
+                <div class="progress-track"><div class="progress-fill" style="width: {leader_bar_pct:.1f}%;"></div></div>
+                <div class="pulse-sub">{leader_sub}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+
+def render_dual_revenue_profit_trend(
+    filtered_df: pd.DataFrame,
+    monthly_info: Dict[str, Any],
+    chart_engine: str,
+    height: int = 365,
+) -> None:
+    """Render an executive hero chart overlaying Monthly Revenue and Monthly Profit."""
+    monthly_df = monthly_info.get("monthly_sales", pd.DataFrame())
+    if monthly_df.empty or not {"year_month", "revenue"}.issubset(monthly_df.columns):
+        _empty_notice("Monthly trend unavailable", "Requires valid `order_date` and `sales` columns.")
+        return
+
+    merged = monthly_df.copy()
+    has_profit = (
+        "order_date" in filtered_df.columns
+        and "profit" in filtered_df.columns
+        and pd.api.types.is_datetime64_any_dtype(filtered_df["order_date"])
+    )
+    if has_profit:
+        p_df = filtered_df[["order_date", "profit"]].dropna().copy()
+        p_df["profit"] = pd.to_numeric(p_df["profit"], errors="coerce")
+        p_df = p_df.dropna(subset=["profit"])
+        if not p_df.empty:
+            p_df["year_month"] = p_df["order_date"].dt.strftime("%Y-%m")
+            monthly_profit = p_df.groupby("year_month", as_index=False)["profit"].sum()
+            merged = merged.merge(monthly_profit, on="year_month", how="left")
+        else:
+            has_profit = False
+
+    if chart_engine == "Interactive (Plotly)":
+        fig = go.Figure()
+        fig.add_trace(
+            go.Scatter(
+                x=merged["year_month"],
+                y=merged["revenue"],
+                name="Sales Revenue",
+                mode="lines+markers",
+                line=dict(color=NAVY_DARK, width=2.8),
+                fill="tozeroy",
+                fillcolor="rgba(15, 41, 74, 0.08)",
+                marker=dict(color=NAVY_DARK, size=6),
+                hovertemplate="<b>%{x}</b><br>Revenue: $%{y:,.2f}<extra></extra>",
+            )
+        )
+        if has_profit and "profit" in merged.columns:
+            fig.add_trace(
+                go.Scatter(
+                    x=merged["year_month"],
+                    y=merged["profit"],
+                    name="Profit",
+                    mode="lines+markers",
+                    line=dict(color=PURPLE_ACCENT, width=2.4),
+                    fill="tozeroy",
+                    fillcolor="rgba(109, 40, 217, 0.10)",
+                    marker=dict(color=PURPLE_ACCENT, size=5),
+                    hovertemplate="<b>%{x}</b><br>Profit: $%{y:,.2f}<extra></extra>",
+                )
+            )
+        fig.update_yaxes(tickformat=",.0f", title="Amount ($)")
+        fig.update_xaxes(title="Month")
+        fig.update_layout(
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1.0)
+        )
+        st.plotly_chart(
+            _apply_plotly_theme(fig, "Revenue & Profit Trajectory", height=height),
+            use_container_width=True,
+        )
+    else:
+        fig, ax = plt.subplots(figsize=(9, 4.3))
+        try:
+            labels = merged["year_month"].astype(str).tolist()
+            x_pos = list(range(len(labels)))
+            ax.fill_between(x_pos, merged["revenue"], color=NAVY_DARK, alpha=0.08)
+            ax.plot(x_pos, merged["revenue"], color=NAVY_DARK, linewidth=2.2, marker="o", markersize=4, label="Sales Revenue")
+            if has_profit and "profit" in merged.columns:
+                ax.fill_between(x_pos, merged["profit"].fillna(0), color=PURPLE_ACCENT, alpha=0.10)
+                ax.plot(x_pos, merged["profit"].fillna(0), color=PURPLE_ACCENT, linewidth=2.0, marker="s", markersize=3.5, label="Profit")
+            step = max(1, len(labels) // 10)
+            ax.set_xticks(x_pos[::step])
+            ax.set_xticklabels(labels[::step], rotation=45, ha="right", fontsize=8.5)
+            ax.yaxis.set_major_formatter(FuncFormatter(_thousands_fmt))
+            ax.set_title("Revenue & Profit Trajectory", fontsize=12, fontweight="bold", color=NAVY_DARK, pad=10)
+            ax.set_xlabel("Month", fontsize=10)
+            ax.set_ylabel("Amount ($)", fontsize=10)
+            ax.legend(frameon=True, facecolor="white", edgecolor=BORDER_COLOR, fontsize=8.5)
+            _style_mpl_axes(ax, grid_axis="y")
+            fig.tight_layout()
+            st.pyplot(fig, use_container_width=True)
+        finally:
+            plt.close(fig)
+
+
+def render_category_donut_with_total(
+    category_df: pd.DataFrame,
+    chart_engine: str,
+    height: int = 365,
+) -> None:
+    """Render a creative Category Revenue Donut with centered total revenue callout."""
+    if category_df.empty or not {"category", "revenue"}.issubset(category_df.columns):
+        _empty_notice("Category mix unavailable", "Requires `category` and `sales` columns.")
+        return
+
+    pos_df = category_df[category_df["revenue"] > 0]
+    if pos_df.empty:
+        _empty_notice("No positive category revenue", "Requires positive revenue values.")
+        return
+
+    total_rev = float(pos_df["revenue"].sum())
+
+    if chart_engine == "Interactive (Plotly)":
+        fig = px.pie(
+            pos_df,
+            names="category",
+            values="revenue",
+            hole=0.62,
+            color_discrete_sequence=CHART_PALETTE,
+        )
+        fig.update_traces(
+            textinfo="percent",
+            textfont_size=12,
+            hovertemplate="<b>%{label}</b><br>Revenue: $%{value:,.2f} (%{percent})<extra></extra>",
+        )
+        fig.update_layout(
+            annotations=[
+                dict(
+                    text=f"<b>${total_rev / 1e6:.2f}M</b><br><span style='font-size:11px;color:#64748B'>Total Sales</span>"
+                    if total_rev >= 1_000_000
+                    else f"<b>${total_rev:,.0f}</b><br><span style='font-size:11px;color:#64748B'>Total Sales</span>",
+                    x=0.5,
+                    y=0.5,
+                    font_size=16,
+                    font_color=NAVY_DARK,
+                    showarrow=False,
+                )
+            ],
+            legend=dict(orientation="h", yanchor="top", y=-0.06, xanchor="center", x=0.5),
+        )
+        st.plotly_chart(
+            _apply_plotly_theme(fig, "Category Revenue Share", height=height),
+            use_container_width=True,
+        )
+    else:
+        fig, ax = plt.subplots(figsize=(6.2, 4.3))
+        try:
+            colors = [CHART_PALETTE[i % len(CHART_PALETTE)] for i in range(len(pos_df))]
+            wedges, _ = ax.pie(
+                pos_df["revenue"],
+                colors=colors,
+                startangle=140,
+                wedgeprops={"width": 0.36, "edgecolor": "white", "linewidth": 2},
+            )
+            center_label = f"${total_rev / 1e6:.2f}M" if total_rev >= 1_000_000 else f"${total_rev:,.0f}"
+            ax.text(0, 0.04, center_label, ha="center", va="center", fontsize=13, fontweight="bold", color=NAVY_DARK)
+            ax.text(0, -0.15, "Total Sales", ha="center", va="center", fontsize=8.5, color=TEXT_MUTED)
+            ax.legend(
+                wedges,
+                [f"{c} (${v:,.0f})" for c, v in zip(pos_df["category"], pos_df["revenue"])],
+                loc="lower center",
+                bbox_to_anchor=(0.5, -0.15),
+                ncol=1,
+                frameon=False,
+                fontsize=8.5,
+            )
+            ax.set_title("Category Revenue Share", fontsize=12, fontweight="bold", color=NAVY_DARK, pad=10)
+            ax.axis("equal")
+            fig.tight_layout()
+            st.pyplot(fig, use_container_width=True)
+        finally:
+            plt.close(fig)
+
+
+def _render_visual_leaderboard(df: pd.DataFrame, name_col: str, val_col: str, top_n: int = 5) -> None:
+    """Render a sleek ranked leaderboard with proportional gradient progress bars."""
+    if df.empty or not {name_col, val_col}.issubset(df.columns):
+        _empty_notice("Leaderboard unavailable", f"Requires `{name_col}` and `{val_col}` data.")
+        return
+
+    top_df = df.head(top_n)
+    max_val = float(top_df[val_col].max()) if not top_df.empty else 1.0
+    max_val = max_val if max_val > 0 else 1.0
+
+    for rank, (_, row) in enumerate(top_df.iterrows(), start=1):
+        val = float(row[val_col])
+        pct = max(4.0, min(100.0, (val / max_val) * 100))
+        rank_cls = "leader-rank leader-rank-top" if rank == 1 else "leader-rank"
+        display_name = _shorten(row[name_col], 42)
+        st.markdown(
+            f"""
+            <div class="leader-row">
+                <div class="leader-top">
+                    <div class="leader-left">
+                        <span class="{rank_cls}">0{rank}</span>
+                        <span class="leader-name" title="{row[name_col]}">{display_name}</span>
+                    </div>
+                    <span class="leader-val">${val:,.2f}</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" style="width: {pct:.1f}%;"></div>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+
+def render_seasonality_heatmap(
+    monthly_df: pd.DataFrame,
+    chart_engine: str,
+    height: int = 360,
+) -> None:
+    """Render a Year x Month sales seasonality heatmap."""
+    if monthly_df.empty or not {"year", "month", "revenue"}.issubset(monthly_df.columns):
+        _empty_notice("Seasonality heatmap unavailable", "Requires valid `order_date` and `sales` columns.")
+        return
+
+    month_names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    pivot = (
+        monthly_df.pivot_table(index="year", columns="month", values="revenue", aggfunc="sum")
+        .reindex(columns=range(1, 13))
+    )
+    pivot.columns = month_names
+    pivot.index = pivot.index.astype(str)
+
+    if chart_engine == "Interactive (Plotly)":
+        fig = px.imshow(
+            pivot,
+            text_auto=",.0f",
+            aspect="auto",
+            color_continuous_scale=[[0.0, "#F5F3FF"], [0.45, "#A78BFA"], [0.8, PURPLE_ACCENT], [1.0, NAVY_DARK]],
+            labels=dict(x="Month", y="Year", color="Revenue ($)"),
+        )
+        fig.update_traces(hovertemplate="<b>%{y} %{x}</b><br>Revenue: $%{z:,.2f}<extra></extra>")
+        st.plotly_chart(
+            _apply_plotly_theme(fig, "Sales Seasonality Matrix (Year × Month)", height=height),
+            use_container_width=True,
+        )
+    else:
+        fig, ax = plt.subplots(figsize=(8.8, 4.0))
+        try:
+            data_mat = pivot.fillna(0).to_numpy(dtype=float)
+            im = ax.imshow(data_mat, aspect="auto", cmap="Purples")
+            ax.set_xticks(range(12))
+            ax.set_xticklabels(month_names, fontsize=8.5)
+            ax.set_yticks(range(len(pivot.index)))
+            ax.set_yticklabels(pivot.index.tolist(), fontsize=9)
+            ax.set_title("Sales Seasonality Matrix (Year × Month)", fontsize=12, fontweight="bold", color=NAVY_DARK, pad=10)
+            fig.colorbar(im, ax=ax, format=FuncFormatter(_thousands_fmt))
+            fig.tight_layout()
+            st.pyplot(fig, use_container_width=True)
+        finally:
+            plt.close(fig)
+
+
+def render_mom_growth_chart(
+    monthly_df: pd.DataFrame,
+    chart_engine: str,
+    height: int = 360,
+) -> None:
+    """Render Month-over-Month revenue percentage change diverging bar chart."""
+    if monthly_df.empty or len(monthly_df) < 2 or not {"year_month", "revenue"}.issubset(monthly_df.columns):
+        _empty_notice("MoM growth unavailable", "Requires at least 2 months of sales data.")
+        return
+
+    mom_df = monthly_df[["year_month", "revenue"]].copy()
+    mom_df["mom_pct"] = mom_df["revenue"].pct_change() * 100
+    mom_df = mom_df.dropna(subset=["mom_pct"])
+    if mom_df.empty:
+        _empty_notice("MoM growth unavailable", "Insufficient sequential months.")
+        return
+
+    mom_df["direction"] = mom_df["mom_pct"].apply(lambda v: "Growth" if v >= 0 else "Decline")
+
+    if chart_engine == "Interactive (Plotly)":
+        fig = px.bar(
+            mom_df,
+            x="year_month",
+            y="mom_pct",
+            color="direction",
+            color_discrete_map={"Growth": "#059669", "Decline": "#DC2626"},
+            labels={"year_month": "Month", "mom_pct": "MoM Change (%)"},
+        )
+        fig.add_hline(y=0, line_color="#94A3B8", line_width=1)
+        fig.update_traces(hovertemplate="<b>%{x}</b><br>MoM Change: %{y:+.1f}%<extra></extra>")
+        fig.update_layout(legend_title_text="")
+        st.plotly_chart(
+            _apply_plotly_theme(fig, "Month-over-Month Revenue Growth (%)", height=height),
+            use_container_width=True,
+        )
+    else:
+        fig, ax = plt.subplots(figsize=(8.8, 4.0))
+        try:
+            colors = ["#059669" if v >= 0 else "#DC2626" for v in mom_df["mom_pct"]]
+            x_pos = list(range(len(mom_df)))
+            ax.bar(x_pos, mom_df["mom_pct"], color=colors, width=0.65)
+            ax.axhline(0, color="#94A3B8", linewidth=1)
+            step = max(1, len(mom_df) // 10)
+            ax.set_xticks(x_pos[::step])
+            ax.set_xticklabels(mom_df["year_month"].astype(str).tolist()[::step], rotation=45, ha="right", fontsize=8)
+            ax.set_title("Month-over-Month Revenue Growth (%)", fontsize=12, fontweight="bold", color=NAVY_DARK, pad=10)
+            ax.set_ylabel("MoM Change (%)", fontsize=9.5)
+            _style_mpl_axes(ax, grid_axis="y")
+            fig.tight_layout()
+            st.pyplot(fig, use_container_width=True)
+        finally:
+            plt.close(fig)
+
+
+def render_product_profit_matrix(
+    filtered_df: pd.DataFrame,
+    chart_engine: str,
+    height: int = 410,
+) -> None:
+    """Render Top 25 Products Revenue vs. Profit Bubble Matrix."""
+    if filtered_df.empty or not {"product_name", "sales", "profit"}.issubset(filtered_df.columns):
+        _empty_notice("Product profitability matrix unavailable", "Requires `product_name`, `sales`, and `profit` columns.")
+        return
+
+    agg_dict: Dict[str, tuple[str, str]] = {
+        "revenue": ("sales", "sum"),
+        "profit": ("profit", "sum"),
+    }
+    if "quantity" in filtered_df.columns:
+        agg_dict["quantity"] = ("quantity", "sum")
+
+    prod_df = filtered_df.groupby("product_name", as_index=False).agg(**agg_dict)
+    prod_df = prod_df.sort_values("revenue", ascending=False).head(25)
+    if prod_df.empty:
+        _empty_notice("No product records", "No matching product rows available.")
+        return
+
+    prod_df["status"] = prod_df["profit"].apply(lambda p: "Profitable" if p >= 0 else "Loss-Making")
+    prod_df["short_name"] = prod_df["product_name"].apply(lambda s: _shorten(s, 30))
+
+    if chart_engine == "Interactive (Plotly)":
+        size_col = "quantity" if "quantity" in prod_df.columns else None
+        fig = px.scatter(
+            prod_df,
+            x="revenue",
+            y="profit",
+            size=size_col,
+            color="status",
+            color_discrete_map={"Profitable": "#059669", "Loss-Making": "#DC2626"},
+            hover_name="product_name",
+            size_max=34,
+            labels={"revenue": "Total Product Revenue ($)", "profit": "Total Product Profit ($)"},
+        )
+        fig.add_hline(y=0, line_dash="dash", line_color="#64748B", annotation_text="Break-even")
+        fig.update_xaxes(tickformat=",.0f")
+        fig.update_yaxes(tickformat=",.0f")
+        st.plotly_chart(
+            _apply_plotly_theme(fig, "Top 25 Products: Revenue vs. Profit Matrix", height=height),
+            use_container_width=True,
+        )
+    else:
+        fig, ax = plt.subplots(figsize=(8.8, 4.4))
+        try:
+            for label, color in (("Profitable", "#059669"), ("Loss-Making", "#DC2626")):
+                sub = prod_df[prod_df["status"] == label]
+                if not sub.empty:
+                    sizes = (sub["quantity"] * 8).clip(30, 320) if "quantity" in sub.columns else 70
+                    ax.scatter(sub["revenue"], sub["profit"], s=sizes, color=color, alpha=0.72, label=label)
+            ax.axhline(0, color="#64748B", linestyle="--", linewidth=1.2)
+            ax.xaxis.set_major_formatter(FuncFormatter(_thousands_fmt))
+            ax.yaxis.set_major_formatter(FuncFormatter(_thousands_fmt))
+            ax.set_title("Top 25 Products: Revenue vs. Profit Matrix", fontsize=12, fontweight="bold", color=NAVY_DARK, pad=10)
+            ax.set_xlabel("Total Product Revenue ($)", fontsize=10)
+            ax.set_ylabel("Total Product Profit ($)", fontsize=10)
+            ax.legend(frameon=True, facecolor="white", edgecolor=BORDER_COLOR)
+            _style_mpl_axes(ax, grid_axis="both")
+            fig.tight_layout()
+            st.pyplot(fig, use_container_width=True)
+        finally:
+            plt.close(fig)
+
+
+def render_state_sales_chart(
+    filtered_df: pd.DataFrame,
+    chart_engine: str,
+    height: int = 390,
+) -> None:
+    """Render Top 10 States by Sales & Profit when the `state` column exists."""
+    if filtered_df.empty or not {"state", "sales"}.issubset(filtered_df.columns):
+        _empty_notice("State analysis unavailable", "Requires `state` and `sales` columns.")
+        return
+
+    agg_dict: Dict[str, tuple[str, str]] = {"revenue": ("sales", "sum")}
+    has_profit = "profit" in filtered_df.columns
+    if has_profit:
+        agg_dict["profit"] = ("profit", "sum")
+
+    state_df = (
+        filtered_df.groupby("state", as_index=False)
+        .agg(**agg_dict)
+        .sort_values("revenue", ascending=False)
+        .head(10)
+    )
+    if state_df.empty:
+        _empty_notice("No state data", "No matching state records found.")
+        return
+
+    if chart_engine == "Interactive (Plotly)":
+        if has_profit:
+            melted = state_df.melt(id_vars="state", value_vars=["revenue", "profit"], var_name="Metric", value_name="Amount")
+            melted["Metric"] = melted["Metric"].map({"revenue": "Sales Revenue", "profit": "Profit"})
+            fig = px.bar(
+                melted,
+                x="state",
+                y="Amount",
+                color="Metric",
+                barmode="group",
+                color_discrete_map={"Sales Revenue": NAVY_DARK, "Profit": PURPLE_ACCENT},
+                labels={"state": "State", "Amount": "Amount ($)"},
+            )
+            fig.update_traces(hovertemplate="<b>%{x}</b><br>%{fullData.name}: $%{y:,.2f}<extra></extra>")
+        else:
+            fig = px.bar(state_df, x="state", y="revenue", color_discrete_sequence=[NAVY_DARK])
+        fig.update_yaxes(tickformat=",.0f")
+        st.plotly_chart(
+            _apply_plotly_theme(fig, "Top 10 States: Sales & Profit", height=height),
+            use_container_width=True,
+        )
+    else:
+        fig, ax = plt.subplots(figsize=(8.8, 4.2))
+        try:
+            states = state_df["state"].astype(str).tolist()
+            x = list(range(len(states)))
+            if has_profit:
+                w = 0.36
+                ax.bar([i - w / 2 for i in x], state_df["revenue"], width=w, color=NAVY_DARK, label="Sales Revenue")
+                ax.bar([i + w / 2 for i in x], state_df["profit"], width=w, color=PURPLE_ACCENT, label="Profit")
+                ax.legend(frameon=True, facecolor="white", edgecolor=BORDER_COLOR)
+            else:
+                ax.bar(x, state_df["revenue"], width=0.55, color=NAVY_DARK)
+            ax.set_xticks(x)
+            ax.set_xticklabels(states, rotation=35, ha="right", fontsize=8.5)
+            ax.yaxis.set_major_formatter(FuncFormatter(_thousands_fmt))
+            ax.set_title("Top 10 States: Sales & Profit", fontsize=12, fontweight="bold", color=NAVY_DARK, pad=10)
+            ax.set_ylabel("Amount ($)", fontsize=10)
+            _style_mpl_axes(ax, grid_axis="y")
+            fig.tight_layout()
+            st.pyplot(fig, use_container_width=True)
+        finally:
+            plt.close(fig)
+
+
+def render_subcategory_profit_chart(
+    filtered_df: pd.DataFrame,
+    chart_engine: str,
+    height: int = 430,
+) -> None:
+    """Render a Sub-Category Profitability Diverging Bar Chart (Profitable vs. Loss-Making)."""
+    if filtered_df.empty or not {"sub_category", "profit"}.issubset(filtered_df.columns):
+        _empty_notice("Sub-category profitability unavailable", "Requires `sub_category` and `profit` columns.")
+        return
+
+    sub_df = (
+        filtered_df.groupby("sub_category", as_index=False)
+        .agg(profit=("profit", "sum"), revenue=("sales", "sum") if "sales" in filtered_df.columns else ("profit", "count"))
+        .sort_values("profit", ascending=True)
+    )
+    if sub_df.empty:
+        _empty_notice("No sub-category data", "No matching sub-category records.")
+        return
+
+    sub_df["status"] = sub_df["profit"].apply(lambda p: "Profitable" if p >= 0 else "Loss-Making")
+
+    if chart_engine == "Interactive (Plotly)":
+        fig = px.bar(
+            sub_df,
+            x="profit",
+            y="sub_category",
+            orientation="h",
+            color="status",
+            color_discrete_map={"Profitable": "#059669", "Loss-Making": "#DC2626"},
+            labels={"profit": "Total Profit ($)", "sub_category": "Sub-Category"},
+        )
+        fig.add_vline(x=0, line_color="#64748B", line_width=1.2)
+        fig.update_traces(hovertemplate="<b>%{y}</b><br>Profit: $%{x:,.2f}<extra></extra>")
+        fig.update_xaxes(tickformat=",.0f")
+        fig.update_layout(legend_title_text="")
+        st.plotly_chart(
+            _apply_plotly_theme(fig, "Sub-Category Profitability (Profit vs. Loss)", height=height),
+            use_container_width=True,
+        )
+    else:
+        fig, ax = plt.subplots(figsize=(7.5, 4.8))
+        try:
+            colors = ["#059669" if v >= 0 else "#DC2626" for v in sub_df["profit"]]
+            ax.barh(sub_df["sub_category"], sub_df["profit"], color=colors, height=0.68)
+            ax.axvline(0, color="#64748B", linewidth=1.2)
+            ax.xaxis.set_major_formatter(FuncFormatter(_thousands_fmt))
+            ax.set_title("Sub-Category Profitability (Profit vs. Loss)", fontsize=12, fontweight="bold", color=NAVY_DARK, pad=10)
+            ax.set_xlabel("Total Profit ($)", fontsize=10)
+            ax.tick_params(axis="y", labelsize=8.5)
+            _style_mpl_axes(ax, grid_axis="x")
+            fig.tight_layout()
+            st.pyplot(fig, use_container_width=True)
+        finally:
+            plt.close(fig)
+
+
+def render_category_region_heatmap(
+    filtered_df: pd.DataFrame,
+    chart_engine: str,
+    height: int = 430,
+) -> None:
+    """Render a Category × Region revenue matrix heatmap."""
+    if filtered_df.empty or not {"category", "region", "sales"}.issubset(filtered_df.columns):
+        _empty_notice("Category × Region matrix unavailable", "Requires `category`, `region`, and `sales` columns.")
+        return
+
+    pivot = filtered_df.pivot_table(index="category", columns="region", values="sales", aggfunc="sum", fill_value=0.0)
+    if pivot.empty:
+        _empty_notice("Empty matrix", "No overlapping Category × Region sales.")
+        return
+
+    if chart_engine == "Interactive (Plotly)":
+        fig = px.imshow(
+            pivot,
+            text_auto=",.0f",
+            aspect="auto",
+            color_continuous_scale=[[0.0, "#EFF6FF"], [0.5, PURPLE_ACCENT], [1.0, NAVY_DARK]],
+            labels=dict(x="Region", y="Category", color="Revenue ($)"),
+        )
+        fig.update_traces(hovertemplate="<b>%{y} · %{x}</b><br>Revenue: $%{z:,.2f}<extra></extra>")
+        st.plotly_chart(
+            _apply_plotly_theme(fig, "Category × Region Revenue Matrix", height=height),
+            use_container_width=True,
+        )
+    else:
+        fig, ax = plt.subplots(figsize=(6.8, 4.6))
+        try:
+            im = ax.imshow(pivot.to_numpy(dtype=float), aspect="auto", cmap="PuBu")
+            ax.set_xticks(range(len(pivot.columns)))
+            ax.set_xticklabels(pivot.columns.tolist(), fontsize=9)
+            ax.set_yticks(range(len(pivot.index)))
+            ax.set_yticklabels(pivot.index.tolist(), fontsize=9)
+            ax.set_title("Category × Region Revenue Matrix", fontsize=12, fontweight="bold", color=NAVY_DARK, pad=10)
+            fig.colorbar(im, ax=ax, format=FuncFormatter(_thousands_fmt))
+            fig.tight_layout()
+            st.pyplot(fig, use_container_width=True)
+        finally:
+            plt.close(fig)
+
+
+def render_numeric_distribution_profiler(
+    filtered_df: pd.DataFrame,
+    chart_engine: str,
+) -> None:
+    """Interactive distribution histogram & quick stats for numeric columns in Data Explorer."""
+    candidate_cols = [
+        c for c in ("sales", "profit", "quantity", "discount")
+        if c in filtered_df.columns and pd.api.types.is_numeric_dtype(filtered_df[c])
+    ]
+    if not candidate_cols:
+        _empty_notice("Distribution profiler unavailable", "No numeric sales columns available.")
+        return
+
+    p_col1, p_col2 = st.columns([1, 2.6], gap="medium")
+    with p_col1:
+        chosen = st.selectbox(
+            "Profile Numeric Column",
+            options=candidate_cols,
+            format_func=lambda s: s.replace("_", " ").title(),
+        )
+        series = pd.to_numeric(filtered_df[chosen], errors="coerce").dropna()
+        if not series.empty:
+            st.metric("Mean", f"{series.mean():,.2f}")
+            st.metric("Median", f"{series.median():,.2f}")
+            st.metric("Min / Max", f"{series.min():,.2f} / {series.max():,.2f}")
+    with p_col2:
+        series = pd.to_numeric(filtered_df[chosen], errors="coerce").dropna()
+        if series.empty:
+            _empty_notice("No numeric values", f"Column `{chosen}` has no valid numeric values.")
+            return
+        if chart_engine == "Interactive (Plotly)":
+            fig = px.histogram(
+                series.to_frame(name=chosen),
+                x=chosen,
+                nbins=35,
+                color_discrete_sequence=[PURPLE_ACCENT],
+                labels={chosen: chosen.replace("_", " ").title()},
+            )
+            fig.update_layout(yaxis_title="Order Count", bargap=0.06)
+            st.plotly_chart(
+                _apply_plotly_theme(fig, f"{chosen.replace('_', ' ').title()} Distribution", height=300),
+                use_container_width=True,
+            )
+        else:
+            fig, ax = plt.subplots(figsize=(7.5, 3.3))
+            try:
+                ax.hist(series, bins=30, color=PURPLE_ACCENT, edgecolor="white", alpha=0.85)
+                ax.set_title(f"{chosen.replace('_', ' ').title()} Distribution", fontsize=11, fontweight="bold", color=NAVY_DARK)
+                ax.set_xlabel(chosen.replace("_", " ").title(), fontsize=9.5)
+                ax.set_ylabel("Order Count", fontsize=9.5)
+                _style_mpl_axes(ax, grid_axis="y")
+                fig.tight_layout()
+                st.pyplot(fig, use_container_width=True)
+            finally:
+                plt.close(fig)
+
+
 def build_downloadable_report_text(
     results: Dict[str, Any],
     cleaning_summary: Dict[str, Any],
@@ -1755,42 +2497,66 @@ def render_page_content(
     engine_badge = "Plotly" if chart_engine == "Interactive (Plotly)" else "Matplotlib"
 
     if selected_page == "Dashboard Overview":
-        col_left, col_right = st.columns([1.55, 1], gap="medium")
+        # 1. Executive Performance Pulse Ribbon
+        _render_executive_pulse(filtered_df, results)
+
+        # 2. Hero Bento Row: Dual Revenue & Profit Trajectory + Category Donut with Center Total
+        col_left, col_right = st.columns([1.65, 1], gap="medium")
         with col_left:
             with st.container(border=True):
-                _panel_header("Monthly Sales Trend", f"Line Chart · {engine_badge}")
-                render_monthly_sales_chart(monthly_info, chart_engine, height=350)
+                _panel_header("Revenue & Profit Momentum", f"Dual Trend · {engine_badge}")
+                render_dual_revenue_profit_trend(filtered_df, monthly_info, chart_engine, height=365)
         with col_right:
             with st.container(border=True):
-                _panel_header("Category Performance", f"Bar Chart · {engine_badge}")
-                render_category_chart(category_df, chart_engine, height=350)
+                _panel_header("Category Revenue Mix", f"Donut · {engine_badge}")
+                render_category_donut_with_total(category_df, chart_engine, height=365)
 
-        col_mid1, col_mid2 = st.columns(2, gap="medium")
+        # 3. Mid Bento Row: Regional Sales & Profit + Profit vs. Sales Scatter
+        col_mid1, col_mid2 = st.columns([1, 1.2], gap="medium")
         with col_mid1:
             with st.container(border=True):
-                _panel_header("Regional Sales Comparison", f"Grouped Bar · {engine_badge}")
+                _panel_header("Regional Performance", f"Sales & Profit · {engine_badge}")
                 render_regional_comparison_chart(region_df, chart_engine, height=360)
         with col_mid2:
             with st.container(border=True):
-                _panel_header("Profit vs. Sales Analysis", f"Scatter · {engine_badge}")
+                _panel_header("Profit vs. Sales Analysis", f"Break-Even Scatter · {engine_badge}")
                 render_profit_vs_sales_chart(filtered_df, chart_engine, height=360)
 
-        col_b1, col_b2 = st.columns([1.2, 1], gap="medium")
+        # 4. Bottom Bento Row: Switchable Visual Leaderboard + Executive Insights Feed
+        col_b1, col_b2 = st.columns([1.15, 1], gap="medium")
         with col_b1:
             with st.container(border=True):
-                _panel_header("Top 10 Selling Products", f"Horizontal Bar · {engine_badge}")
-                render_top_products_chart(
-                    top_products.get("top_by_revenue", pd.DataFrame()),
-                    metric_col="revenue",
-                    metric_label="Sales Revenue",
-                    title="Top 10 Products by Revenue",
-                    color=NAVY_DARK,
-                    chart_engine=chart_engine,
-                    height=380,
+                _panel_header("Top Performers Leaderboard", "Ranked Snapshot")
+                tab_prod, tab_city, tab_chart = st.tabs(
+                    ["Top 5 Products", "Top 5 Cities", "Top 10 Bar Chart"]
                 )
+                with tab_prod:
+                    _render_visual_leaderboard(
+                        top_products.get("top_by_revenue", pd.DataFrame()),
+                        name_col="product_name",
+                        val_col="revenue",
+                        top_n=5,
+                    )
+                with tab_city:
+                    _render_visual_leaderboard(
+                        city_df,
+                        name_col="city",
+                        val_col="revenue",
+                        top_n=5,
+                    )
+                with tab_chart:
+                    render_top_products_chart(
+                        top_products.get("top_by_revenue", pd.DataFrame()),
+                        metric_col="revenue",
+                        metric_label="Sales Revenue",
+                        title="Top 10 Products by Revenue",
+                        color=NAVY_DARK,
+                        chart_engine=chart_engine,
+                        height=350,
+                    )
         with col_b2:
             with st.container(border=True):
-                _panel_header("Key Business Insights", "Calculated Findings")
+                _panel_header("Executive Business Insights", "Calculated Findings")
                 structured_insights = build_structured_business_insights(filtered_df, results)
                 insight_icons = {
                     "Highest-Performing Product": "🏆",
@@ -1849,11 +2615,21 @@ def render_page_content(
         with col_m1:
             with st.container(border=True):
                 _panel_header("Monthly Sales Trend", f"Chronological · {engine_badge}")
-                render_monthly_sales_chart(monthly_info, chart_engine, height=390)
+                render_monthly_sales_chart(monthly_info, chart_engine, height=370)
         with col_m2:
             with st.container(border=True):
                 _panel_header("Annual Revenue Growth", f"Yearly · {engine_badge}")
-                render_annual_sales_chart(mdf, chart_engine, height=390)
+                render_annual_sales_chart(mdf, chart_engine, height=370)
+
+        col_m3, col_m4 = st.columns(2, gap="medium")
+        with col_m3:
+            with st.container(border=True):
+                _panel_header("Seasonality Matrix", f"Year × Month · {engine_badge}")
+                render_seasonality_heatmap(mdf, chart_engine, height=360)
+        with col_m4:
+            with st.container(border=True):
+                _panel_header("Month-over-Month Growth", f"Momentum · {engine_badge}")
+                render_mom_growth_chart(mdf, chart_engine, height=360)
 
         with st.container(border=True):
             _panel_header("Monthly Breakdown Table", f"{len(mdf)} Months")
@@ -1930,18 +2706,52 @@ def render_page_content(
                 )
 
         with st.container(border=True):
-            _panel_header("Profit vs. Sales Distribution", f"Order-Level · {engine_badge}")
-            render_profit_vs_sales_chart(filtered_df, chart_engine, height=380)
+            _panel_header("Product Profitability Matrix", f"Top 25 Bubble · {engine_badge}")
+            render_product_profit_matrix(filtered_df, chart_engine, height=400)
 
         with st.container(border=True):
-            _panel_header("Top Products Detailed Table", "Top 10 by Revenue")
-            if not rev_df.empty:
-                fmt_map = {c: "${:,.2f}" for c in ("revenue",) if c in rev_df.columns}
-                if "quantity_sold" in rev_df.columns:
-                    fmt_map["quantity_sold"] = "{:,.0f}"
-                st.dataframe(rev_df.style.format(fmt_map), use_container_width=True, hide_index=True)
-            else:
-                _empty_notice("No product table available", "Requires `product_name` and `sales` columns.")
+            _panel_header("Product Catalog Intelligence", "Ranked Views")
+            ptab1, ptab2, ptab3 = st.tabs(["Top 10 by Revenue", "Most Profitable", "Loss-Making Products"])
+            with ptab1:
+                if not rev_df.empty:
+                    fmt_map = {c: "${:,.2f}" for c in ("revenue",) if c in rev_df.columns}
+                    if "quantity_sold" in rev_df.columns:
+                        fmt_map["quantity_sold"] = "{:,.0f}"
+                    st.dataframe(rev_df.style.format(fmt_map), use_container_width=True, hide_index=True)
+                else:
+                    _empty_notice("No product table available", "Requires `product_name` and `sales` columns.")
+            with ptab2:
+                if {"product_name", "sales", "profit"}.issubset(filtered_df.columns):
+                    prof_top = (
+                        filtered_df.groupby("product_name", as_index=False)
+                        .agg(revenue=("sales", "sum"), profit=("profit", "sum"))
+                        .sort_values("profit", ascending=False)
+                        .head(10)
+                    )
+                    st.dataframe(
+                        prof_top.style.format({"revenue": "${:,.2f}", "profit": "${:,.2f}"}),
+                        use_container_width=True,
+                        hide_index=True,
+                    )
+                else:
+                    _empty_notice("Profitability ranking unavailable", "Requires `product_name`, `sales`, and `profit`.")
+            with ptab3:
+                if {"product_name", "sales", "profit"}.issubset(filtered_df.columns):
+                    loss_top = (
+                        filtered_df.groupby("product_name", as_index=False)
+                        .agg(revenue=("sales", "sum"), profit=("profit", "sum"))
+                    )
+                    loss_top = loss_top[loss_top["profit"] < 0].sort_values("profit", ascending=True).head(10)
+                    if not loss_top.empty:
+                        st.dataframe(
+                            loss_top.style.format({"revenue": "${:,.2f}", "profit": "${:,.2f}"}),
+                            use_container_width=True,
+                            hide_index=True,
+                        )
+                    else:
+                        st.success("No loss-making products in the current filter selection.")
+                else:
+                    _empty_notice("Loss analysis unavailable", "Requires `product_name`, `sales`, and `profit`.")
 
     elif selected_page == "City Analysis":
         city_cards: List[Tuple[str, str, str, str]] = []
@@ -1983,11 +2793,21 @@ def render_page_content(
         with col_c1:
             with st.container(border=True):
                 _panel_header("Sales by City", f"Top 10 · {engine_badge}")
-                render_city_sales_chart(city_df, chart_engine, height=430)
+                render_city_sales_chart(city_df, chart_engine, height=420)
         with col_c2:
             with st.container(border=True):
-                _panel_header("Top 10 Cities Share", f"Visual Mix · {engine_badge}")
-                render_city_share_chart(city_df, chart_engine, height=430)
+                _panel_header("Top 10 Cities Share", f"Treemap · {engine_badge}")
+                render_city_share_chart(city_df, chart_engine, height=420)
+
+        col_c3, col_c4 = st.columns([1.35, 1], gap="medium")
+        with col_c3:
+            with st.container(border=True):
+                _panel_header("State-Level Performance", f"Top 10 States · {engine_badge}")
+                render_state_sales_chart(filtered_df, chart_engine, height=380)
+        with col_c4:
+            with st.container(border=True):
+                _panel_header("Top 5 Cities Leaderboard", "Visual Ranking")
+                _render_visual_leaderboard(city_df, name_col="city", val_col="revenue", top_n=5)
 
         with st.container(border=True):
             _panel_header("City Revenue Table", "Top 10 Ranking")
@@ -2046,15 +2866,25 @@ def render_page_content(
                 _panel_header("Regional Sales Comparison", f"Sales & Profit · {engine_badge}")
                 render_regional_comparison_chart(region_df, chart_engine, height=370)
 
-        col_cr3, col_cr4 = st.columns([1, 1.35], gap="medium")
+        col_cr3, col_cr4 = st.columns([1.25, 1], gap="medium")
         with col_cr3:
             with st.container(border=True):
-                _panel_header("Regional Market Share", f"Donut · {engine_badge}")
-                render_region_share_donut(region_df, chart_engine, height=380)
+                _panel_header("Sub-Category Profitability", f"Profit vs. Loss · {engine_badge}")
+                render_subcategory_profit_chart(filtered_df, chart_engine, height=430)
         with col_cr4:
             with st.container(border=True):
+                _panel_header("Category × Region Matrix", f"Heatmap · {engine_badge}")
+                render_category_region_heatmap(filtered_df, chart_engine, height=430)
+
+        col_cr5, col_cr6 = st.columns([1, 1.35], gap="medium")
+        with col_cr5:
+            with st.container(border=True):
+                _panel_header("Regional Market Share", f"Donut · {engine_badge}")
+                render_region_share_donut(region_df, chart_engine, height=370)
+        with col_cr6:
+            with st.container(border=True):
                 _panel_header("Profit vs. Sales by Segment", f"Scatter · {engine_badge}")
-                render_profit_vs_sales_chart(filtered_df, chart_engine, height=380)
+                render_profit_vs_sales_chart(filtered_df, chart_engine, height=370)
 
         col_t1, col_t2 = st.columns(2, gap="medium")
         with col_t1:
@@ -2112,6 +2942,10 @@ def render_page_content(
             ),
         ]
         _render_spotlight_strip(audit_cards)
+
+        with st.container(border=True):
+            _panel_header("Numeric Column Distribution Profiler", f"Quick Stats · {engine_badge}")
+            render_numeric_distribution_profiler(filtered_df, chart_engine)
 
         with st.container(border=True):
             _panel_header("Search & Filter Cleaned Dataset", "Interactive Explorer")
